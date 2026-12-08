@@ -66,7 +66,7 @@ export const PAIN_POINTS: PainPoint[] = [
   },
   {
     id: "curiosos",
-    tag: "Tempo perdido no atendimento",
+    tag: "Leads desqualificados",
     title: "Fica refém de curiosos no WhatsApp",
     description:
       "Recebe dezenas de mensagens perguntando apenas 'qual o valor?' e somem em seguida, drenando sua energia e travando o crescimento do seu negócio.",

@@ -28,20 +28,25 @@ export function PainPointsSection() {
           </p>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
+        <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-3">
           {PAIN_POINTS.map((item) => {
             const Icon = ICON_MAP[item.icon];
             return (
               <article
                 key={item.id}
-                className="group relative flex flex-col justify-between rounded-2xl border border-[#27272A] bg-[#18181B] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-amber-500/40 hover:shadow-xl hover:shadow-black/50 sm:p-7"
+                className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-[#27272A] bg-[#18181B] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-amber-500/45 hover:shadow-xl hover:shadow-black/50 sm:p-7"
               >
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-transparent via-amber-500/70 to-transparent opacity-70 transition-opacity group-hover:opacity-100"
+                />
+
                 <div>
-                  <div className="mb-5 flex items-center justify-between">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-amber-500/25 bg-amber-500/10 text-amber-400 transition-transform duration-300 group-hover:scale-105">
+                  <div className="mb-5 flex items-center justify-between gap-3">
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-amber-500/30 bg-amber-500/10 text-amber-400 transition-transform duration-300 group-hover:scale-105">
                       <Icon className="h-6 w-6" />
                     </div>
-                    <span className="rounded-full border border-zinc-800 bg-zinc-950/80 px-3 py-1 text-[11px] font-semibold text-zinc-400">
+                    <span className="rounded-full border border-amber-500/30 bg-amber-500/10 px-3.5 py-1.5 text-center text-xs font-bold uppercase tracking-wider text-amber-400">
                       {item.tag}
                     </span>
                   </div>
@@ -54,16 +59,16 @@ export function PainPointsSection() {
                   </p>
                 </div>
 
-                <div className="mt-6 border-t border-zinc-800/90 pt-4">
-                  <div className="flex items-start gap-2.5">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
-                    <p className="text-xs leading-relaxed text-zinc-300">
-                      <span className="font-semibold text-emerald-400">
-                        No método:{" "}
-                      </span>
-                      {item.solution}
-                    </p>
+                <div className="mt-6 rounded-xl border border-emerald-500/30 bg-emerald-500/[0.08] p-4 sm:p-5">
+                  <div className="mb-2 flex items-center gap-2">
+                    <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-400" />
+                    <span className="text-xs font-extrabold uppercase tracking-wider text-emerald-400">
+                      No método:
+                    </span>
                   </div>
+                  <p className="text-sm font-medium leading-relaxed text-zinc-100 sm:text-[15px]">
+                    {item.solution}
+                  </p>
                 </div>
               </article>
             );
